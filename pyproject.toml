@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pydantic-ai-claude-mem"
+version = "0.1.0"
+description = "Cross-session persistent memory capability and MCP toolset for Pydantic AI via Claude-Mem."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [
+    { name = "ajsai47" },
+]
+keywords = ["pydantic-ai", "claude-mem", "mcp", "memory", "agents"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "pydantic-ai-slim[mcp]>=2.68,<3",
+]
+
+[project.urls]
+Homepage = "https://github.com/thedotmack/claude-mem"
+Documentation = "https://github.com/thedotmack/claude-mem"
+Repository = "https://github.com/ajsai47/pydantic-ai-claude-mem"
+Issues = "https://github.com/ajsai47/pydantic-ai-claude-mem/issues"
+
+[project.entry-points."pydantic_ai.capabilities"]
+ClaudeMem = "pydantic_ai_claude_mem:ClaudeMem"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pydantic_ai_claude_mem"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pyright]
+pythonVersion = "3.11"
+typeCheckingMode = "strict"
+include = ["src", "tests"]
